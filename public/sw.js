@@ -1,7 +1,15 @@
-// Beat Studio Service Worker: caches ONLY static app-shell assets.
-// NEVER caches Auth tokens, Supabase/API calls, signed media URLs, or mutating requests.
+// Beat Studio Service Worker: scope-aware (works on '/' and '/beat-studio/' subpath).
+// Caches ONLY static app-shell assets — NEVER Auth tokens, Supabase/API calls, or signed media URLs.
 const CACHE = 'beat-studio-shell-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icon-192.png', '/icon-512.png'];
+const BASE = new URL(self.registration.scope).pathname.replace(/\/?$/, '/');
+const SHELL = [
+  BASE,
+  `${BASE}index.html`,
+  `${BASE}manifest.webmanifest`,
+  `${BASE}favicon.svg`,
+  `${BASE}icon-192.png`,
+  `${BASE}icon-512.png`,
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
@@ -9,7 +17,8 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -23,24 +32,22 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return;
+  if (url.pathname.includes('/api/') || url.pathname.includes('/auth/')) return;
   if (req.headers.has('authorization')) return;
 
-  // Network-first for HTML navigations so users always receive fresh releases when online
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then((r) => {
         if (r.ok) {
           const copy = r.clone();
-          caches.open(CACHE).then((c) => c.put('/index.html', copy)).catch(() => {});
+          caches.open(CACHE).then((c) => c.put(`${BASE}index.html`, copy)).catch(() => {});
         }
         return r;
-      }).catch(() => caches.match('/index.html')),
+      }).catch(() => caches.match(`${BASE}index.html`)),
     );
     return;
   }
 
-  // Cache-first for fingerprinted static assets
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((r) => {
       if (r.ok && /\.(js|css|svg|png|woff2|webmanifest)$/i.test(url.pathname)) {

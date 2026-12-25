@@ -47,7 +47,8 @@ export function createShareModal(root, { getSession, studio }) {
 
     const showUrl = (slug) => {
       if (!slug) { box.hidden = true; return; }
-      const url = `${window.location.origin}/share/${slug}`;
+      const base = (import.meta.env?.VITE_BASE_PATH || '/').replace(/\/?$/, '/');
+      const url = base === '/' ? `${window.location.origin}/share/${slug}` : `${window.location.origin}${base}#/share/${slug}`;
       urlInput.value = url;
       box.hidden = false;
     };

@@ -249,11 +249,25 @@ function clearViews() {
   document.getElementById('st')?.classList.remove('show');
 }
 
+function appPath(sub) {
+  const base = ENV.basePath.replace(/\/?$/, '/');
+  return `${base}${sub.replace(/^\/+/, '')}`;
+}
+
+function relPath(pathname) {
+  const base = ENV.basePath.replace(/\/+$/, '');
+  if (base && base !== '/' && pathname.startsWith(base)) {
+    return '/' + pathname.slice(base.length).replace(/^\/+/, '');
+  }
+  return pathname || '/';
+}
+
 function goHome() {
   clearViews();
   try { localStorage.setItem('bs_seen_landing', '1'); } catch (_) {}
-  if (window.location.pathname !== '/' && window.location.pathname !== ENV.basePath) {
-    history.replaceState(null, '', ENV.basePath);
+  const target = ENV.basePath.replace(/\/?$/, '/');
+  if (window.location.pathname !== target || window.location.hash) {
+    history.replaceState(null, '', target);
   }
   studio.refreshHome();
   renderGallerySection(gallerySec, {
@@ -262,13 +276,14 @@ function goHome() {
   }).catch(() => {});
 }
 
-function navigate(path) {
-  history.pushState(null, '', path);
+function navigate(sub) {
+  const target = ENV.basePath === '/' ? sub : appPath(`#/${sub.replace(/^\/+/, '')}`);
+  history.pushState(null, '', target);
   route();
 }
 
 function route() {
-  const path = window.location.pathname;
+  const path = relPath(window.location.pathname);
   const hash = window.location.hash || '';
   clearViews();
 
@@ -302,7 +317,7 @@ function route() {
   const seenLanding = (() => {
     try { return localStorage.getItem('bs_seen_landing') === '1'; } catch (_) { return false; }
   })();
-  if (path === '/welcome' || (!seenLanding && !activeSession?.user && !studio.isEditing())) {
+  if (path === '/welcome' || hash === '#/welcome' || (!seenLanding && !activeSession?.user && !studio.isEditing())) {
     document.body.classList.add('view-landing');
     landingEl.hidden = false;
     renderLanding(landingEl, {
