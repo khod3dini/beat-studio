@@ -1,0 +1,52 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Cloudflare secret availability
+        id: cf
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CF_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "CLOUDFLARE_API_TOKEN is not set — skipping Cloudflare deploy."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cf.outputs.enabled == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cf.outputs.enabled == 'true'
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+        if: steps.cf.outputs.enabled == 'true'
+      - run: npm test
+        if: steps.cf.outputs.enabled == 'true'
+      - run: npm run build
+        if: steps.cf.outputs.enabled == 'true'
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://vyaiqmccjdryvclywoei.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_3PnSQzbc_gi-zS1hBsn2LA_fHgDsw2O' }}
+          VITE_BASE_PATH: /
+          VITE_API_BASE: /api
+          VITE_STORAGE_PROVIDER: ${{ vars.VITE_STORAGE_PROVIDER || 'supabase' }}
+          VITE_ENABLE_BILLING: ${{ vars.VITE_ENABLE_BILLING || 'false' }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN || '' }}
+          VITE_ANALYTICS_DOMAIN: ${{ vars.VITE_ANALYTICS_DOMAIN || '' }}
+          VITE_ANALYTICS_SRC: ${{ vars.VITE_ANALYTICS_SRC || '' }}
+      - run: npm run check:secrets
+        if: steps.cf.outputs.enabled == 'true'
+      - uses: cloudflare/wrangler-action@v3
+        if: steps.cf.outputs.enabled == 'true'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

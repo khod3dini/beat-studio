@@ -1,0 +1,188 @@
+/* Additional styles for Landing, Auth, Account, Share, Gallery, Legal, RTL, Sync badge, and SW toast */
+body.rtl { font-family: Vazirmatn, Inter, system-ui, sans-serif; }
+body.rtl .mc .row, body.rtl .hero, body.rtl .bs-nav { direction: rtl; }
+
+/* View switching */
+#landing, #share-view, #legal-view {
+  position: fixed;
+  inset: 0;
+  background: var(--ws);
+  overflow: auto;
+  z-index: 30;
+}
+#landing[hidden], #share-view[hidden], #legal-view[hidden] { display: none; }
+body.view-landing #home, body.view-landing #app,
+body.view-share #home, body.view-share #app,
+body.view-legal #home, body.view-legal #app { display: none !important; }
+
+/* Top site nav */
+.bs-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.bs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.bs-nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Landing */
+.ld-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; display: grid; gap: 48px; }
+.ld-hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 32px;
+  align-items: center;
+}
+.ld-hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.ld-hero p { margin: 14px 0 0; font-size: 16px; color: var(--mut); max-width: 56ch; }
+.ld-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.ld-preview {
+  background: linear-gradient(145deg, #fdf0fa, #eef2ff 52%, #eefbf5);
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, .08);
+  display: grid;
+  gap: 12px;
+}
+.ld-bars { display: flex; align-items: flex-end; gap: 6px; height: 110px; }
+.ld-bars i { flex: 1; border-radius: 99px; background: linear-gradient(180deg, var(--tint), #ee5fa7); opacity: .88; display: block; }
+.ld-tracks { display: grid; gap: 6px; }
+.ld-tracks span { height: 16px; border-radius: 6px; display: block; }
+.ld-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 1024px) { .ld-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .ld-grid { grid-template-columns: 1fr; } }
+.ld-card {
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+.ld-card h3 { margin: 0; font-size: 15px; }
+.ld-card p { margin: 0; color: var(--mut); font-size: 13px; }
+.ld-footer {
+  border-top: 1px solid var(--ln);
+  padding: 20px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.ld-footer a { color: var(--mut); text-decoration: none; cursor: pointer; }
+.ld-footer a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Sync status pill & user bar */
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--ln);
+  background: var(--sub);
+  color: var(--mut);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sync-pill[data-state="synced"] { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+.sync-pill[data-state="syncing"] { color: var(--tint); border-color: rgba(99, 102, 241, .35); background: var(--tint-bg); }
+.sync-pill[data-state="error"] { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+.sync-pill[data-state="offline"] { color: #92400e; border-color: #fde68a; background: #fffbeb; }
+
+.bs-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* Auth / Account / Feedback / Share Modals */
+.bs-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, .45);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 80;
+  padding: 16px;
+}
+.bs-modal[hidden] { display: none; }
+.bs-modal .mc { width: min(460px, 100%); }
+.bs-err { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+.bs-ok { color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+.bs-divider { display: flex; align-items: center; gap: 10px; color: var(--mut); font-size: 12px; }
+.bs-divider::before, .bs-divider::after { content: ''; flex: 1; height: 1px; background: var(--ln); }
+.quota-bar { height: 8px; border-radius: 99px; background: var(--ws); border: 1px solid var(--ln); overflow: hidden; }
+.quota-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--tint), #ee5fa7); }
+.avatar-preview { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--ln); background: var(--sub); display: grid; place-items: center; font-weight: 700; color: var(--tint); }
+.danger-btn { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+.danger-btn:hover { background: #fee2e2; }
+
+/* Home top toolbar */
+.home-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.cat-tabs .b.on { background: var(--tint-bg); color: var(--tint); border-color: rgba(99, 102, 241, .35); }
+
+/* Share & Legal cards */
+.sv-card, .lg-card {
+  max-width: 780px;
+  margin: 24px auto 64px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+.sv-card img { width: min(360px, 100%); border-radius: 12px; border: 1px solid var(--ln); justify-self: center; }
+.lg-card h1 { margin: 0; font-size: 24px; }
+.lg-card h2 { margin: 12px 0 4px; font-size: 16px; }
+.lg-card p, .lg-card li { color: var(--mut); font-size: 14px; line-height: 1.6; }
+
+/* SW update toast & session banner */
+#sw-banner, #sess-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ac);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 95;
+  font-size: 13px;
+  max-width: 92vw;
+}
+#sw-banner[hidden], #sess-banner[hidden] { display: none; }
+
+@media (max-width: 800px) {
+  .ld-hero { grid-template-columns: 1fr; }
+  .sync-pill .sp-txt { display: none; }
+  .sv-card, .lg-card { margin: 12px 12px 48px; padding: 18px; }
+}

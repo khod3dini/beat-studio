@@ -1,0 +1,49 @@
+:root{
+ --tlh:248px;--lw:148px;
+ --bg:#ffffff;--sub:#f9fafb;--ws:#f5f5f7;--ln:#e5e7eb;--ln2:#d1d5db;
+ --ink:#111827;--mut:#6b7280;
+ --ac:#18181b;--ac-h:#27272a;--tint:#6366f1;--tint-bg:#eef2ff;--sel:#6366f1;
+ --r:8px;--r-lg:12px;--tr:160ms ease;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-size:13.5px;line-height:1.45;color:var(--ink);background:var(--ws);overflow:hidden}
+svg{flex:none;display:inline-block;vertical-align:middle}
+
+/* Form Controls & Buttons */
+.b{border:1px solid var(--ln);background:var(--bg);border-radius:var(--r);min-height:34px;padding:6px 11px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background var(--tr),border-color var(--tr),color var(--tr)}
+.b:hover{background:var(--sub);border-color:var(--ln2)}
+.b.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.b.p:hover{background:var(--ac-h);border-color:var(--ac-h)}
+.b.full{width:100%}
+.b.on{background:var(--tint-bg);border-color:rgba(99,102,241,.35);color:var(--tint)}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:13px;border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;background:var(--bg);color:var(--ink);min-width:0;max-width:100%;transition:border-color var(--tr)}
+input[type=text],input[type=number],select{height:34px}
+input[type=text],textarea{width:100%}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--tint);outline:none}
+input[type=color]{width:32px;height:28px;border:1px solid var(--ln);border-radius:6px;padding:2px;background:var(--bg);cursor:pointer}
+input[type=range]{accent-color:var(--tint);cursor:pointer}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--ln2);cursor:pointer;transition:transform var(--tr)}
+.sw button:hover{transform:scale(1.06)}
+.sw button.on{box-shadow:0 0 0 2px var(--tint)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border:1px solid var(--ln);border-radius:var(--r);font-size:13px;font-weight:500;background:var(--sub);cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:var(--tint);cursor:pointer;margin:0}
+.pr{border:1px solid var(--ln);border-radius:var(--r);padding:8px 10px;display:grid;gap:6px;background:var(--bg);transition:border-color var(--tr)}
+.pr.sel{border-color:var(--tint);box-shadow:0 0 0 1px var(--tint)}
+.pr .r1,.pr .r2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pr .r1 input[type=text]{flex:1;width:auto;height:30px;padding:4px 8px}
+.pr button,.srow button{border:1px solid var(--ln);background:var(--bg);border-radius:6px;padding:3px 7px;cursor:pointer;color:var(--ink);font-size:12px}
+.pr button:hover,.srow button:hover{background:var(--ws)}
+.srow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.srow input[type=text]{flex:1;width:auto;height:30px;padding:4px 8px}
+.srow .sub{width:100%;display:flex;gap:8px;align-items:center;color:var(--mut);font-size:12px}
+.srow .sub input{flex:1}
+.dot{width:18px;height:18px;border-radius:50%;cursor:pointer;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--ln2)}
+
+/* Toast & Drag Ghost */
+#st{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70;max-width:86vw;box-shadow:0 6px 20px rgba(17,24,39,.18)}
+#st.show{opacity:1}
+.ghost{position:fixed;transform:translate(-50%,-50%);font-size:28px;pointer-events:none;z-index:50;background:var(--bg);border:1.5px solid var(--tint);border-radius:var(--r-lg);padding:6px 10px;box-shadow:0 8px 24px rgba(17,24,39,.14)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+
