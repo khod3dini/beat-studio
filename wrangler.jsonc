@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "beat-studio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-25",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SUPABASE_URL": "https://vyaiqmccjdryvclywoei.supabase.co",
+    "ALLOWED_ORIGINS": "https://beat-studio.a-dinpoor7.workers.dev,http://localhost:5173,https://khod3dini.github.io"
+  }
+}
